@@ -1,0 +1,426 @@
+{
+    "P101": [
+        "The domain of activity of {} is",
+        "The domain of work of {} is",
+        "The expertise of {} is",
+        "{} specializes in",
+        "{} works in the area of",
+        "{} works in the field of",
+        "{} specializes in the field of"
+    ],
+    "P103": [
+        "The mother tongue of {} is",
+        "The native language of {} is",
+        "{} is a native speaker of",
+        "{} spoke the language",
+        "{}'s native language is"
+    ],
+    "P106": [
+        "The occupation of {} is",
+        "The profession of {} is",
+        "{} works as",
+        "{} works in the field of"
+    ],
+    "P108": [
+        "{} is employed by",
+        "{} works for"
+    ],
+    "P127": [
+        "{} is from",
+        "{} owner",
+        "{} is owned by"
+    ],
+    "P1303": [
+        "{} performs on the",
+        "{} plays",
+        "{} plays the",
+        "{} plays the instrument"
+    ],
+    "P131": [
+        "{} can be found in",
+        "{} is in",
+        "{} is located in",
+        "{} is within"
+    ],
+    "P136": [
+        "The genre played by {} is",
+        "{} is known for performing",
+        "{} performs",
+        "{} plays",
+        "The type of music that {} plays is"
+    ],
+    "P138": [
+        "{} is called after",
+        "{} was called after",
+        "{} was named for"
+    ],
+    "P140": [
+        "The official religion of {} is",
+        "{} follows the religion of",
+        "{} is affiliated with the religion",
+        "{} is follower of",
+        "{} is affiliated with the religion of"
+    ],
+    "P1412": [
+        "The language used by {} is",
+        "{} speaks",
+        "{} speaks the language",
+        "{} writes in",
+        "{} speaks the language of"
+    ],
+    "P159": [
+        "The headquarter of {} is in",
+        "The headquarter of {} is located in",
+        "The headquarters of {} is in",
+        "{} is based in",
+        "{} is headquartered in",
+        "The headquarters of {} is located in the city of"
+    ],
+    "P17": [
+        "{} is located in",
+        "{} is located in the country of"
+    ],
+    "P176": [
+        "{} is a product of",
+        "{} is created by",
+        "{} is developed by",
+        "{} is produced by",
+        "The company that produced {} is"
+    ],
+    "P178": [
+        "{} is a product of",
+        "{} is created by",
+        "{} is developed by",
+        "{} was a product of",
+        "{} was created by",
+        "{} was developed by"
+    ],
+    "P19": [
+        "{} is native to",
+        "{} is originally from",
+        "{} originated from",
+        "{} originates from",
+        "{} was born in",
+        "{} was native to",
+        "{} was originally from",
+        "{} was born in the city of"
+    ],
+    "P190": [
+        "The twin city of {} is",
+        "{} is a twin city of",
+        "The twinned administrative body of {} is"
+    ],
+    "P20": [
+        "{} died at",
+        "{} died in",
+        "{} died in the city of",
+        "{} expired at",
+        "{} lost their life at",
+        "{} passed away at",
+        "{} passed away in",
+        "{} succumbed at"
+    ],
+    "P264": [
+        "{}'s label is",
+        "{}'s music label is",
+        "{} is represented by",
+        "{} is signed under the record label",
+        "The music label of {} is",
+        "{} is represented by the label"
+    ],
+    "P27": [
+        "{} has a citizenship from",
+        "{} holds a citizenship from",
+        "{} is a citizen of"
+    ],
+    "P276": [
+        "The location of {} is",
+        "{} can be found in",
+        "{} is in",
+        "{} is located in"
+    ],
+    "P30": [
+        "{} belongs to the continent of",
+        "{} is a part of the continent of",
+        "{} is in",
+        "{} is located in",
+        "{} is located in the continent",
+        "{} is located in the continent of"
+    ],
+    "P36": [
+        "The capital city of {} is",
+        "The capital of {} is"
+    ],
+    "P364": [
+        "The language of {} is",
+        "The language of {} was",
+        "The original language of {} is",
+        "The original language of {} was"
+    ],
+    "P37": [
+        "The law in {} declares the language",
+        "The official language of {} is"
+    ],
+    "P39": [
+        "{} has the position of",
+        "{} holds the position of",
+        "{} holds the title of",
+        "{} is a"
+    ],
+    "P407": [
+        "The language of {} is",
+        "The language of {} was",
+        "{} is written in",
+        "{} was written in",
+        "{} was written in the language of"
+    ],
+    "P413": [
+        "{} plays as",
+        "{} plays in the position of",
+        "{} plays the position of"
+    ],
+    "P449": [
+        "{} debuted on",
+        "{} is to debut on",
+        "{} premiered on",
+        "{} premieres on",
+        "{} was originally aired on",
+        "{} was released on",
+        "The origianl broadcaster of {} is"
+    ],
+    "P463": [
+        "{} belongs to the organization of",
+        "{} is a member of",
+        "{} is a part of the",
+        "{} is affiliated with",
+        "{} is affiliated with the"
+    ],
+    "P495": [
+        "{} from",
+        "{} originated in",
+        "{} was created in",
+        "{} was created in the country of",
+        "{} was developed in",
+        "{} was formulated in",
+        "{} was from"
+    ],
+    "P641": [
+        "{} is a professional",
+        "{} is associated with the sport of"
+    ],
+    "P740": [
+        "{} formed in",
+        "{} originated in",
+        "{} started in",
+        "{} that was founded in",
+        "{} was created in",
+        "{} was formed in",
+        "{} was founded in",
+        "{} was started in",
+        "{} was founded in the city of"
+    ],
+    "P937": [
+        "{} found employment in",
+        "{} took up work in",
+        "{} used to work in",
+        "{} was employed in",
+        "{} worked in",
+        "{} worked in the city of"
+    ],
+    "P26": [
+        "{} is married to"
+    ],
+    "P40": [
+        "{}'s child is"
+    ],
+    "P50": [
+        "The author of {} is"
+    ],
+    "P69": [
+        "The univeristy where {} was educated is"
+    ],
+    "P112": [
+        "{} was founded by"
+    ],
+    "P170": [
+        "{} was created by"
+    ],
+    "P175": [
+        "{} was performed by"
+    ],
+    "P800": [
+        "{} is famous for"
+    ],
+    "P35": [
+        "The name of the current head of state in {} is"
+    ],
+    "P286": [
+        "The head coach of {} is"
+    ],
+    "P1308": [
+        "The {} is"
+    ],
+    "P488": [
+        "The chairperson of {} is"
+    ],
+    "P169": [
+        "The chief executive officer of {} is"
+    ],
+    "P1037": [
+        "The director of {} is"
+    ],
+    "P6": [
+        "The name of the current head of the {} government is"
+    ],
+    "P7": [
+        "The brother of {} is"
+    ],
+    "P9": [
+        "The sister of {} is"
+    ],
+    "P21": [
+        "{}'s gender is"
+    ],
+    "P22": [
+        "The father of {} is"
+    ],
+    "P25": [
+        "The mother of {} is"
+    ],
+    "P38": [
+        "The currency in {} is"
+    ],
+    "P43": [
+        "The stepfather of {} is"
+    ],
+    "P44": [
+        "The stepmother of {} is"
+    ],
+    "P54": [
+        "{} is a member of the sports team"
+    ],
+    "P57": [
+        "The director of {} is"
+    ],
+    "P58": [
+        "The screenwriter of {} is"
+    ],
+    "P84": [
+        "The architect of {} is"
+    ],
+    "P85": [
+        "The anthem of {} is"
+    ],
+    "P86": [
+        "The composer of {} is"
+    ],
+    "P91": [
+        "{}'s sexual orientation is"
+    ],
+    "P98": [
+        "The editor of {} is"
+    ],
+    "P118": [
+        "{}'s league is"
+    ],
+    "P119": [
+        "{} is buried in"
+    ],
+    "P161": [
+        "{}'s cast members include"
+    ],
+    "P166": [
+        "{} received the award"
+    ],
+    "P155": [
+        "{} follows"
+    ],
+    "P172": [
+        "{} is associated with the ethnic group"
+    ],
+    "P1340": [
+        "The eye color of {} is"
+    ],
+    "P1376": [
+        "{} is the capital of"
+    ],
+    "P569": [
+        "{} was born on"
+    ],
+    "P870": [
+        "{} performs on the",
+        "{} plays",
+        "{} plays the",
+        "{} plays the instrument"
+    ],
+    "P750": [
+        "{} was distributed by",
+        "{} was released through",
+        "The distributor of {} is"
+    ],
+    "P2652": [
+        "{} has a partnership with",
+        "{} collaborates with",
+        "{} has a working relationship with"
+    ],
+    "P137": [
+        "{} is operated by",
+        "The managing entity of {} is",
+        "{} is run by"
+    ],
+    "P1716": [
+        "{} belongs to the brand",
+        "The commercial brand of {} is",
+        "{} is marketed under"
+    ],
+    "P7937": [
+        "{} is a type of creative work classified as",
+        "The artistic form of {} is",
+        "{} falls under the category of"
+    ],
+    "P361": [
+        "{} is a component of",
+        "{} is a part of the larger entity",
+        "The system that {} belongs to is"
+    ],
+    "P1001": [
+        "{} applies to the jurisdiction of",
+        "The legal scope of {} falls under",
+        "{} is enforced in"
+    ],
+    "P551": [
+        "{} lives in",
+        "The place of residence of {} is",
+        "{} has a home in"
+    ],
+    "P812": [
+        "{} studied the field of",
+        "The academic major of {} is",
+        "{} pursued studies in"
+    ],
+    "P272": [
+        "{} was produced by",
+        "The production company behind {} is",
+        "{} was created under the studio of"
+    ],
+    "P840": [
+        "The story of {} takes place in",
+        "{} is set in the location of",
+        "The narrative setting of {} is"
+    ],
+    "P279": [
+        "{} is a subclass of",
+        "{} falls under the category of",
+        "The broader class that {} belongs to is"
+    ],
+    "P748": [
+        "{} was appointed by",
+        "The authority who assigned {} is",
+        "{} was chosen by"
+    ],
+    "P915": [
+        "{} was filmed at",
+        "The shooting location for {} was",
+        "{} was recorded in"
+    ]
+}

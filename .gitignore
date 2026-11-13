@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Outputs / caches
+editing/results/
+editing/data/
+editing/caches/
+visualization/outputs/
+data_construction/outputs/

@@ -1,0 +1,20 @@
+---
+  # All relative paths are resolved against the `editing/` directory.
+
+  # Result files
+  RESULTS_DIR: "results"
+
+  # Data files (MEMIT assets such as attribute snippets / tf-idf are downloaded here)
+  DATA_DIR: "data"
+  # Second-moment statistics (C = KK^T) for ROME / R-ROME / PMET
+  STATS_DIR: "data/stats"
+  KV_DIR: "data/kvs"
+
+  # CounterFact+ and Wikidata reference triples shipped with this repository
+  BENCHMARK_DIR: "../data"
+
+  # Hyperparameters
+  HPARAMS_DIR: "hparams"
+
+  # Remote URLs
+  REMOTE_ROOT_URL: "https://memit.baulab.info"

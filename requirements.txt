@@ -1,0 +1,21 @@
+# Tested with Python 3.10, torch 2.x and transformers 4.40.2
+torch>=2.0
+transformers>=4.40
+datasets
+numpy
+scipy
+scikit-learn
+nltk
+pyyaml
+tqdm
+fuzzywuzzy
+python-Levenshtein
+
+# Visualization
+matplotlib
+seaborn
+plotly
+kaleido
+
+# Data construction (Wikidata)
+SPARQLWrapper
