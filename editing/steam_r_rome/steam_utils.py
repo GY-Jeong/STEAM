@@ -9,7 +9,7 @@ from collections import defaultdict
 from typing import List, TypedDict
 import math
 
-# 코사인 유사도 계산을 위한 함수
+# Cosine similarity function
 cos = torch.nn.CosineSimilarity(dim=-1)
 
 
@@ -48,10 +48,10 @@ def test_prediction_acc(model, tok, hparams, prompts, targets, device, locality=
                 use_cache=False,
                 output_hidden_states=True,
                 return_dict_in_generate=True,
-                output_scores=True  # 로짓을 얻기 위한 옵션
+                output_scores=True  # return the logits of the generated tokens
             )
             
-            # 생성된 시퀀스의 로짓을 사용하여 확률 계산
+            # Compute the probabilities of the target tokens from the logits of the generated sequence
             logits = torch.stack(gen_token.scores, dim=1)
             probs = F.softmax(logits, dim=-1)
             # print(f"probs: {probs}")
@@ -60,7 +60,7 @@ def test_prediction_acc(model, tok, hparams, prompts, targets, device, locality=
             # print(f"target_new_tokens.shape: {torch.tensor(target_new_tokens).to(device).unsqueeze(0).unsqueeze(-1).shape}")
             target_probs = probs.gather(
                 2, torch.tensor(target_new_tokens).to(f"cuda:{hparams.device}").unsqueeze(0).unsqueeze(-1)
-            ).squeeze(-1).mean(dim=1).cpu().numpy().tolist()  # 각 토큰의 확률을 평균
+            ).squeeze(-1).mean(dim=1).cpu().numpy().tolist()  # mean probability over the target tokens
             prediction_probs.append(target_probs[0])
 
             gen_tokens = gen_token.sequences.detach().cpu().numpy().tolist()[0]
@@ -72,7 +72,7 @@ def test_prediction_acc(model, tok, hparams, prompts, targets, device, locality=
                 results.append(gen_token_list[-len(target_new_tokens):])
             else:
                 results.append(np.mean(np.equal(target_new_tokens, gen_tokens[-len(target_new_tokens):])))
-        return results, gen_token_list, target_new_tokens, hidden_states, prediction_probs  # 예측 확률 반환
+        return results, gen_token_list, target_new_tokens, hidden_states, prediction_probs  # also return the prediction probabilities
 
     if isinstance(prompts, str):
         prompts,targets = [prompts,], [targets,]
@@ -139,20 +139,20 @@ def stratified_sample_by_key(
     n_samples: int
 ) -> List[TripleKnowledge]:
     """
-    주어진 triple knowledge 리스트에서 특정 키를 기준으로 균형잡힌 계층적 샘플링을 수행합니다.
+    Balanced stratified sampling of a list of triple knowledge, stratified by the given key.
     
     Args:
-        items (List[TripleKnowledge]): 샘플링할 triple knowledge 리스트
-        key_field (str): 계층화 기준이 되는 필드 (예: 'relation_id')
-        n_samples (int): 총 샘플링할 개수
+        items (List[TripleKnowledge]): Triple knowledge to sample from
+        key_field (str): Field used for stratification (e.g. 'relation_id')
+        n_samples (int): Total number of samples
     
     Returns:
-        List[TripleKnowledge]: 계층적으로 샘플링된 triple knowledge 리스트
+        List[TripleKnowledge]: Stratified sample of the triple knowledge
     """
     if not items:
         return []
     
-    # 키별로 그룹화
+    # Group the items by key
     groups = defaultdict(list)
     for item in items:
         key = item[key_field]
@@ -161,32 +161,32 @@ def stratified_sample_by_key(
     n_groups = len(groups)
     sampled_items = []
     
-    # 전체 샘플 수를 그룹 수로 나누어 기본 할당량 계산
+    # Base quota: total number of samples divided by the number of groups
     base_samples_per_group = math.floor(n_samples / n_groups)
     
-    # 각 그룹별로 크기에 비례하여 추가 할당량 계산
+    # Extra quota of each group, proportional to its size
     total_items = len(items)
     remaining_samples = n_samples - (base_samples_per_group * n_groups)
     
-    # 각 그룹별로 샘플링
+    # Sample from each group
     for group in groups.values():
-        # 기본 할당량
+        # Base quota
         n_group_samples = base_samples_per_group
         
-        # 그룹 크기에 비례한 추가 할당량
+        # Extra quota proportional to the group size
         if remaining_samples > 0:
             group_proportion = len(group) / total_items
             additional_samples = math.floor(remaining_samples * group_proportion)
             n_group_samples += additional_samples
         
-        # 실제 샘플링
+        # Sample
         group_samples = random.sample(
             group, 
             min(n_group_samples, len(group))
         )
         sampled_items.extend(group_samples)
     
-    # 아직 목표 샘플 수에 도달하지 못했다면 남은 아이템들에서 추가 샘플링
+    # If fewer than n_samples were drawn, fill up from the remaining items
     if len(sampled_items) < n_samples:
         remaining_needed = n_samples - len(sampled_items)
         remaining_items = [item for item in items if item not in sampled_items]
@@ -198,13 +198,13 @@ def stratified_sample_by_key(
             )
             sampled_items.extend(additional_samples)
     
-    # 최종 결과 섞기
+    # Shuffle the final result
     random.shuffle(sampled_items)
     
     return sampled_items
 
 def average_token(batch_hidden_states, do_print):
-    # 하나의 엔티티가 여러 토큰으로 쪼개진 경우 -> 모든 토큰 벡터의 평균을 해당 엔티티의 벡터로 사용
+    # If an entity is split into several tokens, its vector is the mean of all its token vectors
     ent_states = []
 
     for hidden_states in batch_hidden_states:
@@ -224,52 +224,52 @@ def average_token(batch_hidden_states, do_print):
 
 
 def plot_similarities(mean_to_original, mean_to_target):
-    # 레이어 수 계산 (0부터 28까지, 총 29개 레이어)
+    # Number of hidden states (e.g. 0-28, 29 for GPT-J)
     layers = range(29)
     
-    # 최솟값 계산 및 y축 범위 설정
+    # Minimum value used for the y-axis range
     min_value = min(torch.min(mean_to_original), torch.min(mean_to_target))
-    y_min = (min_value // 0.1) * 0.1 # 0.1 단위로 내림하고 0.1을 뺌
+    y_min = (min_value // 0.1) * 0.1 # round down to a multiple of 0.1
     
-    # 그래프 크기 설정
+    # Figure size
     plt.figure(figsize=(12, 6))
     
-    # 두 선 그리기
+    # Draw the two curves
     plt.plot(layers, mean_to_original[0], label='Mean to Original', marker='o', linewidth=2)
     plt.plot(layers, mean_to_target[0], label='Mean to Target', marker='o', linewidth=2)
     
-    # 그래프 꾸미기
+    # Labels and style
     plt.xlabel('Layer', fontsize=12)
     plt.ylabel('Cosine Similarity', fontsize=12)
     plt.title('Cosine Similarity Across Layers', fontsize=14)
     plt.grid(True, linestyle='--', alpha=0.7)
     plt.legend(fontsize=10)
     
-    # x축 틱 설정
+    # x-axis ticks
     plt.xticks(layers)
     
-    # y축 범위 설정 (0부터 1까지)
+    # y-axis range (up to 1)
     plt.ylim(y_min, 1.05)
     
-    # 그래프 표시
+    # Show the figure
     plt.tight_layout()
     plt.show()
 
 
 def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge, target_entity):
-    # target entity에 대한 기존 지식들의 hidden states를 구하는 함수
+    # Hidden states of the existing knowledge (anchors) about the target entity
     valid_hidden_states = []
     prompts = [knowledge['prompt'] for knowledge in triple_knowledge]
     target_entities = [target_entity for _ in range(len(triple_knowledge))]
     result, gen_token_list, target_entity_token, hidden_states, _ = test_prediction_acc(model, tok, hparams, prompts, target_entities, f"cuda:{hparams.device}", vanilla_generation=True)
-    # result가 1인 경우에만 hidden_states를 추가
+    # Keep the hidden states only for the anchors the model recalls (result == 1)
     # print(f"result: {result}")
     # print(f"gen_token_list: {gen_token_list}")
     # print(f"target_entity_token: {target_entity_token}")
     for (hidden_state, is_valid) in zip(hidden_states, result):
         # if is_valid == 1.0:
             # hidden_states: (1, layer, batch, seq_len, hidden_size)
-            # 필요한 부분만 추출하여 (layer, seq_len, hidden_size)로 변환
+            # Keep only the needed part, as (layer, seq_len, hidden_size)
         target_hidden_states = torch.stack([
             layer_hidden_state.squeeze()[-len(target_entity_token):]
             for layer_hidden_state in hidden_state[0]
@@ -285,24 +285,24 @@ def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge
 
 # def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge, target_entity, knowledge_cnt=None):
 #     """
-#     target entity에 대한 기존 지식들의 hidden states를 구하는 함수.
-#     만약 knowledge_cnt가 지정되면, 먼저 stratified sampling을 수행하여
-#     valid한 hidden state들을 수집하고, 부족한 경우 샘플링되지 않은 pool(unsampled)에서 보충합니다.
+#     Hidden states of the existing knowledge (anchors) about the target entity.
+#     If knowledge_cnt is given, stratified sampling is done first to
+#     collect valid hidden states; if there are not enough, the rest is filled from the unsampled pool.
 #     """
-#     # knowledge_cnt가 지정된 경우: 2단계 처리 (샘플링된 pool 처리 + 보충)
+#     # knowledge_cnt given: two phases (sampled pool + fill-up)
 #     if knowledge_cnt is not None:
 #         valid_hidden_states = []
-#         # 1단계: stratified sampling 수행
+#         # Step 1: stratified sampling
 #         n_sample = min(knowledge_cnt, len(triple_knowledge))
 #         sampled = stratified_sample_by_key(
 #             items=triple_knowledge,
 #             key_field='relation_id',
 #             n_samples=n_sample
 #         )
-#         # unsampled pool: sampled에 포함되지 않은 항목들
+#         # unsampled pool: the items not in sampled
 #         unsampled = [item for item in triple_knowledge if item not in sampled]
 
-#         # Phase 1: 샘플된 pool 처리
+#         # Phase 1: process the sampled pool
 #         if sampled:
 #             prompts_sampled = [knowledge['prompt'] for knowledge in sampled]
 #             target_entities_sampled = [target_entity] * len(sampled)
@@ -319,7 +319,7 @@ def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge
 #                         hs_layer = layer_hidden_state.squeeze()  # (seq_len, hidden_size)
 #                         current_seq_len = hs_layer.shape[0]
 #                         if current_seq_len < expected_token_len:
-#                             print(f"Warning: 샘플드 Sample {i}, layer {j} token 길이가 {current_seq_len}으로 예상({expected_token_len})보다 작습니다. 해당 sample을 건너뜁니다.")
+#                             print(f"Warning: sampled sample {i}, layer {j}: token length {current_seq_len} is shorter than expected ({expected_token_len}). Skipping the sample.")
 #                             skip_sample = True
 #                             break
 #                         else:
@@ -332,7 +332,7 @@ def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge
 #                     if len(valid_hidden_states) >= knowledge_cnt:
 #                         break
 
-#         # Phase 2: 만약 valid sample이 knowledge_cnt에 못미치면 unsampled pool에서 보충
+#         # Phase 2: if there are fewer valid samples than knowledge_cnt, fill up from the unsampled pool
 #         if len(valid_hidden_states) < knowledge_cnt and unsampled:
 #             prompts_unsampled = [knowledge['prompt'] for knowledge in unsampled]
 #             target_entities_unsampled = [target_entity] * len(unsampled)
@@ -348,7 +348,7 @@ def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge
 #                         hs_layer = layer_hidden_state.squeeze()
 #                         current_seq_len = hs_layer.shape[0]
 #                         if current_seq_len < expected_token_len_u:
-#                             print(f"Warning: 보충 Sample {i}, layer {j} token 길이가 {current_seq_len}으로 예상({expected_token_len_u})보다 작습니다. 해당 sample을 건너뜁니다.")
+#                             print(f"Warning: fill-up sample {i}, layer {j}: token length {current_seq_len} is shorter than expected ({expected_token_len_u}). Skipping the sample.")
 #                             skip_sample = True
 #                             break
 #                         else:
@@ -367,7 +367,7 @@ def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge
 #             valid_hidden_states_tensor = None
 #         return valid_hidden_states_tensor
 #     else:
-#         # knowledge_cnt가 지정되지 않은 경우 전체 triple_knowledge 처리 (기존 코드)
+#         # knowledge_cnt not given: use all triple_knowledge
 #         valid_hidden_states = []
 #         prompts = [knowledge['prompt'] for knowledge in triple_knowledge]
 #         target_entities = [target_entity for _ in range(len(triple_knowledge))]
@@ -383,7 +383,7 @@ def get_hidden_states_for_triple_knowledge(model, tok, hparams, triple_knowledge
 #                     hs_layer = layer_hidden_state.squeeze()  # (seq_len, hidden_size)
 #                     current_seq_len = hs_layer.shape[0]
 #                     if current_seq_len < expected_token_len:
-#                         print(f"Warning: Sample {i}, layer {j} token 길이가 {current_seq_len}으로 예상({expected_token_len})보다 작습니다. 해당 sample을 건너뜁니다.")
+#                         print(f"Warning: sample {i}, layer {j}: token length {current_seq_len} is shorter than expected ({expected_token_len}). Skipping the sample.")
 #                         skip_sample = True
 #                         break
 #                     else:
@@ -443,7 +443,7 @@ def get_hidden_states_by_layer(model, tok, hparams, request, target_entity, trip
 
 def compute_cosine_similarities(mean_states, all_states, original_target_states):
     """
-    코사인 유사도를 계산하는 함수
+    Compute the cosine similarities
     
     Args:
         mean_states: (token_cnt, layer, hidden_size) 
@@ -451,10 +451,10 @@ def compute_cosine_similarities(mean_states, all_states, original_target_states)
         original_target_states: (token_cnt, layer, hidden_size)
     
     Returns:
-        mean_to_original_sims: (token_cnt, layer) - 평균 상태와 모든 상태들 간의 평균 코사인 유사도
-        mean_to_target_sim: (token_cnt, layer) - 평균 상태와 원본 타겟 상태 간의 코사인 유사도
+        mean_to_original_sims: (token_cnt, layer) - mean cosine similarity between the mean state and all states
+        mean_to_target_sim: (token_cnt, layer) - cosine similarity between the mean state and the original target state
     """
-    # numpy 배열을 torch tensor로 변환
+    # Convert numpy arrays to torch tensors
     mean_states = torch.from_numpy(mean_states)
     all_states = torch.from_numpy(all_states)
     original_target_states = torch.from_numpy(original_target_states)
@@ -462,22 +462,22 @@ def compute_cosine_similarities(mean_states, all_states, original_target_states)
     token_cnt, num_layers, hidden_size = mean_states.shape
     batch_size = all_states.shape[0]
     
-    # 결과를 저장할 텐서 초기화
+    # Output tensors
     mean_to_original_sims = torch.zeros(token_cnt, num_layers)
     mean_to_target_sim = torch.zeros(token_cnt, num_layers)
     
     
     for tok in range(token_cnt):
         for layer in range(num_layers):
-            # 1. mean_states와 all_states 간의 유사도
+            # 1. Similarity between mean_states and all_states
             mean_state = mean_states[tok, layer].unsqueeze(0)  # (1, hidden_size)
             all_states_tok = all_states[:, tok, layer]  # (batch, hidden_size)
             
-            # 각 배치에 대해 유사도 계산 후 평균
+            # Similarity for each batch item, then averaged
             similarities = cos(mean_state.expand(batch_size, -1), all_states_tok)
             mean_to_original_sims[tok, layer] = similarities.mean()
             
-            # 2. mean_states와 original_target_states 간의 유사도
+            # 2. Similarity between mean_states and original_target_states
             original_state = original_target_states[tok, layer]  # (hidden_size,)
             mean_to_target_sim[tok, layer] = cos(mean_state, original_state.unsqueeze(0))
     

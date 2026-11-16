@@ -171,17 +171,17 @@ def compute_zs(
             # (layer, batch, seq_len, hidden_size)
             hidden_states = output.hidden_states
             
-            # 각 레이어별로 배치 내의 각 시퀀스에서 실제 토큰의 마지막 n개를 추출하고 배치에 대해 평균을 계산
-            # 결과 형태: (레이어 수, len(target_ids), 히든 차원)
+            # For each layer, take the last n real (non-padding) tokens of every sequence in the batch and average over the batch
+            # Result shape: (num_layers, len(target_ids), hidden_dim)
             if hparams.tok_padding_side == 'right':
-                # 디버깅을 위한 토큰 확인
+                # Check the extracted tokens (for debugging)
                 seq_lengths = input_tok.attention_mask.sum(dim=1)
                 # print(f"seq_lengths: {seq_lengths}")
                 # for batch_idx, length in enumerate(seq_lengths):
                 #     actual_tokens = tok.convert_ids_to_tokens(
                 #         input_tok.input_ids[batch_idx, length - target_token_length:length]
                 #     )
-                #     print(f"배치 {batch_idx}의 마지막 {target_token_length}개 토큰:", actual_tokens)
+                #     print(f"Last {target_token_length} tokens of batch {batch_idx}:", actual_tokens)
                 target_hidden_states = torch.stack([
                     torch.stack([
                         batch[length - target_token_length:length, :] 
@@ -190,12 +190,12 @@ def compute_zs(
                         for layer in hidden_states
                     ]).permute(1, 0, 2)
             else:
-                # 디버깅을 위한 토큰 확인
+                # Check the extracted tokens (for debugging)
                 # for batch_idx in range(len(context_templates)):
                 #     actual_tokens = tok.convert_ids_to_tokens(
                 #         input_tok.input_ids[batch_idx, -target_token_length:]
                 #     )
-                #     print(f"배치 {batch_idx}의 마지막 {target_token_length}개 토큰:", actual_tokens)
+                #     print(f"Last {target_token_length} tokens of batch {batch_idx}:", actual_tokens)
                 target_hidden_states = torch.stack([
                     torch.stack([batch[-target_token_length:, :] for batch in layer[:1]], dim=0).mean(dim=0)
                     for layer[:1] in hidden_states
@@ -235,9 +235,9 @@ def compute_zs(
             torch.norm(delta_mlp) / torch.norm(target_init_mlp) ** 2 + torch.norm(delta_attn) / torch.norm(target_init_attn) ** 2
         )
         # weight_decay = hparams.v_weight_decay * torch.norm(delta) ** 2
-        # TODO: 이 LM의 hidden <-> 지식 대표하는 hidden간 비교해서 loss로 때려박기
+        # Alignment loss between the hidden states of the edit prompt and the anchor (reference knowledge) hidden states
         
-        # print('내부에서 테스트, original_target_hidden_states', original_target_hidden_states.shape)
+        # print('[debug] original_target_hidden_states', original_target_hidden_states.shape)
         # print(original_target_hidden_states[0][16][:10])
 
         cosine_loss = calculate_loss(mean_hidden_states, target_hidden_states, original_target_hidden_states, range=alignment_range)

@@ -152,14 +152,14 @@ def compute_v(
             hidden_states = output.hidden_states
 
             if hparams.tok_padding_side == 'right':
-                # 디버깅을 위한 토큰 확인
+                # Check the extracted tokens (for debugging)
                 seq_lengths = input_tok.attention_mask.sum(dim=1)
                 # print(f"seq_lengths: {seq_lengths}")
                 # for batch_idx, length in enumerate(seq_lengths):
                 #     actual_tokens = tok.convert_ids_to_tokens(
                 #         input_tok.input_ids[batch_idx, length - target_token_length:length]
                 #     )
-                #     print(f"배치 {batch_idx}의 마지막 {target_token_length}개 토큰:", actual_tokens)
+                #     print(f"Last {target_token_length} tokens of batch {batch_idx}:", actual_tokens)
                 target_hidden_states = torch.stack([
                     torch.stack([
                         batch[length - target_token_length:length, :] 
@@ -168,18 +168,18 @@ def compute_v(
                         for layer in hidden_states
                     ]).permute(1, 0, 2)
             else:
-                # 디버깅을 위한 토큰 확인
+                # Check the extracted tokens (for debugging)
                 # for batch_idx in range(len(context_templates)):
                 #     actual_tokens = tok.convert_ids_to_tokens(
                 #         input_tok.input_ids[batch_idx, -target_token_length:]
                 #     )
-                #     print(f"배치 {batch_idx}의 마지막 {target_token_length}개 토큰:", actual_tokens)
+                #     print(f"Last {target_token_length} tokens of batch {batch_idx}:", actual_tokens)
                 target_hidden_states = torch.stack([
                     torch.stack([batch[-target_token_length:, :] for batch in layer[:1]], dim=0).mean(dim=0)
                     for layer[:1] in hidden_states
                 ]).permute(1, 0, 2)
 
-            # # 이전 iteration과 현재 iteration의 hidden states 비교
+            # # Compare the hidden states of the previous and current iterations
             # if prev_target_hidden_states is not None:
             #     for layer_idx in range(target_hidden_states.shape[1]):
             #         layer_diff = torch.norm(target_hidden_states[0, layer_idx] - prev_target_hidden_states[0, layer_idx])
@@ -223,7 +223,7 @@ def compute_v(
         )
         # weight_decay = hparams.v_weight_decay * torch.norm(delta) ** 2
        
-        # target과 original target 간의 hidden states 비교
+        # Compare the hidden states of the target and the original target
         # for layer_idx in range(target_hidden_states.shape[1]):
         #     layer_diff = torch.norm(target_hidden_states[0, layer_idx] - original_target_hidden_states[0, layer_idx])
         #     cos_sim = F.cosine_similarity(target_hidden_states[0, layer_idx].unsqueeze(0),

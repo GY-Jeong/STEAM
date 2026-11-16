@@ -191,7 +191,7 @@ def execute_steam(
                                 )
                             print(f"Cached k/v pair at {cache_fname}")
                 else:
-                    # print("여기??")
+                    # print("[debug] reached here")
                     cur_z_attn, cur_z_mlp = compute_zs( 
                     model,
                     tok,
